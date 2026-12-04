@@ -1,0 +1,21 @@
+{
+	"name": "lab4-mikroserwisy",
+	"version": "1.0.0",
+	"description": "Lab 4 - mikroserwisy Express + Sequelize + JWT",
+	"scripts": {
+		"start:books": "node books-service/index.js",
+		"start:orders": "node orders-service/index.js",
+		"start:users": "node users-service/index.js",
+		"start": "node start-all.js"
+	},
+	"keywords": [],
+	"author": "",
+	"license": "ISC",
+	"dependencies": {
+		"bcryptjs": "^3.0.3",
+		"express": "^5.3.0",
+		"jsonwebtoken": "^9.0.3",
+		"sequelize": "^6.37.8",
+		"sqlite3": "^6.0.1"
+	}
+}

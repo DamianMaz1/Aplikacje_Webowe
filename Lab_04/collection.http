@@ -1,0 +1,111 @@
+### Kolekcja dla VS Code REST Client
+### Kolejność: 1) register  2) login  3) reszta (token pobierany automatycznie)
+
+@users = http://localhost:3003
+@books = http://localhost:3001
+@orders = http://localhost:3002
+
+### ===== USERS (3003) =====
+
+### Rejestracja
+POST {{users}}/api/register
+Content-Type: application/json
+
+{
+	"email": "jan@example.com",
+	"password": "haslo123"
+}
+
+### Logowanie (zwraca token)
+# @name login
+POST {{users}}/api/login
+Content-Type: application/json
+
+{
+	"email": "jan@example.com",
+	"password": "haslo123"
+}
+
+### Logowanie – złe hasło (401)
+POST {{users}}/api/login
+Content-Type: application/json
+
+{
+	"email": "jan@example.com",
+	"password": "zle"
+}
+
+@token = {{login.response.body.token}}
+
+### ===== BOOKS (3001) =====
+
+### Lista książek
+GET {{books}}/api/books
+
+### Jedna książka
+GET {{books}}/api/books/1
+
+### Dodanie książki
+POST {{books}}/api/books
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+	"title": "Wiedźmin: Ostatnie życzenie",
+	"author": "Andrzej Sapkowski",
+	"year": 1993
+}
+
+### Dodanie książki bez tokenu (401)
+POST {{books}}/api/books
+Content-Type: application/json
+
+{
+	"title": "Solaris",
+	"author": "Stanisław Lem",
+	"year": 1961
+}
+
+### Usunięcie książki
+DELETE {{books}}/api/books/1
+Authorization: Bearer {{token}}
+
+### ===== ORDERS (3002) =====
+
+### Zamówienia użytkownika 1
+GET {{orders}}/api/orders/1
+
+### Nowe zamówienie
+POST {{orders}}/api/orders
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+	"userId": 1,
+	"bookId": 1,
+	"quantity": 2
+}
+
+### Zamówienie nieistniejącej książki (404)
+POST {{orders}}/api/orders
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+	"userId": 1,
+	"bookId": 999,
+	"quantity": 1
+}
+
+### Zmiana ilości w zamówieniu
+PATCH {{orders}}/api/orders/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+	"quantity": 5
+}
+
+### Usunięcie zamówienia
+DELETE {{orders}}/api/orders/1
+Authorization: Bearer {{token}}
