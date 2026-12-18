@@ -1,0 +1,32 @@
+.app {
+	max-width: 800px;
+	margin: 0 auto;
+	padding: 20px;
+	font-family: Arial, sans-serif;
+}
+
+section {
+	border: 1px solid #ccc;
+	padding: 10px 20px;
+	margin-bottom: 20px;
+}
+
+label {
+	display: block;
+	margin: 5px 0;
+}
+
+input {
+	margin: 0 5px;
+}
+
+table {
+	border-collapse: collapse;
+	margin-bottom: 10px;
+}
+
+th,
+td {
+	border: 1px solid #999;
+	padding: 4px 10px;
+}
